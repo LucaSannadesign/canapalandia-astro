@@ -31,5 +31,14 @@
     "intent": "informazionale",
     "status": "ready",
     "notes": "Contenuto verticale sui claim. Search intent distinto da COA e controlli."
+  },
+  {
+    "publishDate": "2026-11-27",
+    "title": "Canapa industriale nell’UE: cosa chiarisce il nuovo briefing del Parlamento",
+    "slug": "canapa-industriale-unione-europea-briefing-2026",
+    "category": "Normativa",
+    "tags": ["canapa-industriale", "filiera-canapa", "politiche-internazionali"],
+    "status": "published",
+    "notes": "CAN-261124. IT: https://canapalandia.com/blog/canapa-industriale-unione-europea-briefing-2026/ ; EN: https://canapalandia.com/blog/industrial-hemp-eu-briefing-2026/ . Pubblicazione bilingue verificata live il 2026-12-02: HTTP 200, canonical, sitemap e hero WebP."
   }
 ]
