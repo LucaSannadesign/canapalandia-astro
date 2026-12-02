@@ -1,16 +1,9 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
-import { isPublishedBlogEntry } from "../../lib/blogVisibility";
+import { searchablePosts } from "../../lib/search";
 
 const posts = await getCollection("blog");
 const now = new Date();
-
-function isItalianPost(entry: CollectionEntry<"blog">): boolean {
-  const data = entry.data as any;
-  if (data.lang !== undefined) return data.lang === "it";
-  if (data.locale !== undefined) return data.locale === "it";
-  return !(entry.id || "").startsWith("en/");
-}
 
 function normalizeText(value: unknown): string {
   return String(value || "").trim().toLowerCase();
@@ -96,13 +89,7 @@ function tagSlug(tag: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-const sortedPosts = posts
-  .filter((post) => isItalianPost(post) && isPublishedBlogEntry(post, now))
-  .sort((a, b) => {
-    const dateA = new Date(a.data.publishDate || a.data.updatedDate || "1970-01-01");
-    const dateB = new Date(b.data.publishDate || b.data.updatedDate || "1970-01-01");
-    return dateB.getTime() - dateA.getTime();
-  });
+const sortedPosts = searchablePosts(posts, "it", now);
 
 const pathnameParts = Astro.url.pathname.split("/").filter(Boolean);
 const currentSlug = normalizeText(pathnameParts.at(-1));
