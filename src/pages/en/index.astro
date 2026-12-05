@@ -227,8 +227,8 @@ const jsonLd = {
     max-width: 1000px;
     margin: 0;
     font-family: Newsreader, serif;
-    font-size: clamp(3.4rem, 8vw, 7.6rem);
-    line-height: .9;
+    font-size: clamp(2.25rem, 1.5rem + 4vw, 5rem);
+    line-height: 1.02;
     letter-spacing: -.045em;
   }
   .en-home__lede {
@@ -252,7 +252,10 @@ const jsonLd = {
   .en-home__heroMedia { display: block; aspect-ratio: 16/9; overflow: hidden; border-radius: var(--r-sm); background: var(--panel); }
   .en-home__heroMedia img, .en-home__cardMedia img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .en-home__meta { margin: 0 0 .55rem; color: var(--muted); font: 600 .75rem/1.4 Archivo, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
-  .en-home__heroBody h2 { margin: 0 0 1rem; font: 500 clamp(2.5rem, 5vw, 4.7rem)/.95 Newsreader, serif; letter-spacing: -.035em; }
+  .en-home__heroBody h2 { margin: 0 0 1rem; font: 500 clamp(1.875rem, 1.25rem + 1.5vw, 2.75rem)/1.08 Newsreader, serif; letter-spacing: -.035em; }
+  .en-home__intro h1, .en-home__heroBody h2, .en-home__card h3, .en-home__topic h3 {
+    overflow-wrap: anywhere;
+  }
   .en-home__heroBody h2 a, .en-home h3 a { color: inherit; text-decoration: none; }
   .en-home__heroBody > p:not(.en-home__meta) { color: var(--muted); line-height: 1.65; }
   .en-home__button { display: inline-flex; margin-top: .6rem; padding: .78rem 1rem; border-radius: 3px; background: var(--brand); color: #102b19; font-weight: 800; text-decoration: none; }
