@@ -102,7 +102,7 @@ const effectiveRobots = pageNum > totalPages ? "noindex,follow" : robots;
   yoastHeadHtml={paginationHead}
   shell={false}
 >
-  <section class="en-archive">
+  <section class:list={["en-archive", { "en-archive--blog": basePath === "/en/blog/" }]}>
     <div class="container en-archive__inner">
       <header class="en-archive__header">
         {eyebrow ? <p class="en-archive__eyebrow">{eyebrow}</p> : null}
@@ -166,6 +166,19 @@ const effectiveRobots = pageNum > totalPages ? "noindex,follow" : robots;
   .en-story__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .en-story__meta { margin: 0 0 .55rem; color: var(--muted); font: 600 .75rem/1.4 Archivo, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
   .en-story h2 { margin: 0 0 .7rem; font-family: Newsreader, serif; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.04; }
+  .en-archive--blog .en-archive__header h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+  .en-archive--blog .en-story h2 {
+    font-size: clamp(1.375rem, 1.15rem + .8vw, 1.75rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+  .en-archive--blog .en-story--lead h2 {
+    font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.25rem);
+  }
   .en-story h2 a { color: inherit; text-decoration: none; }
   .en-story h2 a:hover { color: var(--brand); }
   .en-story__dek { color: var(--muted); line-height: 1.6; margin: 0 0 1rem; }
