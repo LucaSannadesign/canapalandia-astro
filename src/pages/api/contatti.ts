@@ -1,6 +1,7 @@
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { validName, validHeader, validEmail, validMessage } from "../../lib/mailFormValidation";
 
 export const POST: APIRoute = async ({ request, redirect }) => {
   try {
@@ -25,8 +26,12 @@ export const POST: APIRoute = async ({ request, redirect }) => {
       return reply("Dati mancanti", "Missing required fields", 400);
     }
 
-    if (!/\S+@\S+\.\S+/.test(email)) {
+    if (!validEmail(email)) {
       return reply("Email non valida", "Invalid email address", 400);
+    }
+
+    if (!validName(name) || !validHeader(subject) || !validMessage(message)) {
+      return reply("Controlla i dati inseriti (nome senza link e campi entro i limiti)", "Check the submitted data (name without links and fields within limits)", 400);
     }
 
     const apiKey = import.meta.env.RESEND_API_KEY;
