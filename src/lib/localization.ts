@@ -23,6 +23,7 @@ export type BlogTranslationPair = {
  * revisionate e registrate esplicitamente qui.
  */
 export const BLOG_TRANSLATION_PAIRS: readonly BlogTranslationPair[] = [
+  { it: "studio-nist-39-cannabinoidi-cromatografia-2026", en: "nist-39-cannabinoids-chromatography-study-2026" },
   { it: "intervista-mattia-loetscher-g13-cannabis-social-club", en: "interview-mattia-loetscher-g13-cannabis-social-club" },
   { it: "intervista-adelino-peterus-melo-cannabis", en: "interview-adelino-peterus-melo-cannabis" },
   {
