@@ -35,6 +35,8 @@ const MIN_HOURS_BETWEEN_SHARES = Number(process.env.MIN_HOURS_BETWEEN_SHARES || 
 const RECENT_POSTS_WINDOW_MONTHS = 6;
 // Editorial-only updates can appear in RSS but must never be shared without separate approval.
 const EDITORIAL_ONLY_SLUGS = new Set([
+  "studio-nist-39-cannabinoidi-cromatografia-2026",
+  "nist-39-cannabinoids-chromatography-study-2026",
   "canapa-navi-corderie-cordami-storia",
   "hemp-rope-sailing-ships-maritime-history",
   "infusi-foglie-canapa-regole-ue-2027",

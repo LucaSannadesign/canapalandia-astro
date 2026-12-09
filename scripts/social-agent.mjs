@@ -492,8 +492,13 @@ async function main() {
   console.log(`[social-agent] Starting${DRY_RUN ? " (dry-run)" : ""}...`);
   console.log(`[social-agent] Channels: ${CHANNELS.join(", ")}`);
   const xml = await fetchText(RSS_URL, "application/rss+xml,application/xml,text/xml");
-  // No automatic Make/social delivery for the editorially approved blog-only article.
-  const posts = parseFeed(xml).filter((post) => post.slug !== "infusi-foglie-canapa-regole-ue-2027");
+  // These blog articles require separate approval for social delivery.
+  const editorialOnlySlugs = new Set([
+    "infusi-foglie-canapa-regole-ue-2027",
+    "studio-nist-39-cannabinoidi-cromatografia-2026",
+    "nist-39-cannabinoids-chromatography-study-2026",
+  ]);
+  const posts = parseFeed(xml).filter((post) => !editorialOnlySlugs.has(post.slug));
   console.log(`[social-agent] Feed posts loaded: ${posts.length}`);
 
   const state = loadState();
