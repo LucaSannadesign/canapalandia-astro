@@ -1,4 +1,5 @@
 ---
+import SidebarPromo from "./SidebarPromo.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { isPublishedBlogEntry } from "../../lib/blogVisibility";
 import { languageFromCategory } from "../../lib/localization";
@@ -129,6 +130,7 @@ const socialLinks = [
       <a href="/rss.xml">RSS</a>
     </div>
   </section>
+  <SidebarPromo lang="en" />
 </aside>
 
 <style>

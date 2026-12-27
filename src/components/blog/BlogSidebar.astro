@@ -1,4 +1,5 @@
 ---
+import SidebarPromo from "./SidebarPromo.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { searchablePosts } from "../../lib/search";
 
@@ -292,25 +293,7 @@ const socialLinks = [
     </div>
   </section>
 
-  <section class="promo-card" aria-labelledby="sidebar-promo-title">
-    <p class="promo-card__eyebrow">
-      <span class="promo-card__dot" aria-hidden="true"></span>
-      Partnership selezionate
-    </p>
-    <h2 id="sidebar-promo-title" class="promo-card__title">Hai un progetto da far conoscere?</h2>
-    <p class="promo-card__text">
-      Articoli sponsorizzati, banner e collaborazioni editoriali per aziende,
-      professionisti ed eventi in linea con Canapalandia.
-    </p>
-    <div class="promo-card__formats" aria-label="Formati disponibili">
-      <span>Articoli</span>
-      <span>Banner</span>
-      <span>Partnership</span>
-    </div>
-    <a href="/pubblicita/" class="promo-card__cta">
-      Scopri le opportunità <span aria-hidden="true">→</span>
-    </a>
-  </section>
+  <SidebarPromo lang="it" />
 </aside>
 
 <style>
@@ -319,8 +302,7 @@ const socialLinks = [
     gap: 1.25rem;
   }
 
-  .editorial-card,
-  .promo-card {
+  .editorial-card {
     border-radius: var(--r-md);
   }
 
@@ -494,8 +476,7 @@ const socialLinks = [
     line-height: 1.5;
   }
 
-  .newsletter-card__button,
-  .promo-card__cta {
+  .newsletter-card__button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -517,8 +498,7 @@ const socialLinks = [
     text-align: center;
   }
 
-  .newsletter-card__button:hover,
-  .promo-card__cta:hover {
+  .newsletter-card__button:hover {
     background: var(--brand-2);
     color: #fff;
     transform: translateY(-1px);
@@ -654,108 +634,7 @@ const socialLinks = [
     opacity: 0.7;
   }
 
-  .promo-card {
-    position: relative;
-    overflow: hidden;
-    padding: 1.2rem;
-    border: 1px solid color-mix(in oklab, var(--brand) 38%, var(--border));
-    background: linear-gradient(
-      145deg,
-      color-mix(in oklab, var(--brand-subtle) 76%, var(--panel)),
-      var(--panel) 72%
-    );
-    box-shadow: 0 12px 30px rgba(7, 24, 14, 0.08);
-  }
-
-  .promo-card::after {
-    content: "";
-    position: absolute;
-    width: 8rem;
-    height: 8rem;
-    right: -3.4rem;
-    top: -3.6rem;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--brand) 10%, transparent);
-    pointer-events: none;
-  }
-
-  .promo-card__eyebrow,
-  .promo-card__title,
-  .promo-card__text,
-  .promo-card__formats,
-  .promo-card__cta {
-    position: relative;
-    z-index: 1;
-  }
-
-  .promo-card__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin: 0 0 0.72rem;
-    color: var(--brand);
-    font-family: var(--font-ui);
-    font-size: 0.68rem;
-    font-weight: 800;
-    line-height: 1.2;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-  }
-
-  .promo-card__dot {
-    width: 0.48rem;
-    height: 0.48rem;
-    border-radius: 999px;
-    background: currentColor;
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 12%, transparent);
-  }
-
-  .promo-card__title {
-    margin: 0;
-    max-width: 14ch;
-    color: var(--text);
-    font-family: var(--font-editorial);
-    font-size: 1.38rem;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
-  }
-
-  .promo-card__text {
-    margin: 0.78rem 0 0;
-    color: var(--muted);
-    font-family: var(--font-ui);
-    font-size: 0.86rem;
-    line-height: 1.48;
-  }
-
-  .promo-card__formats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.38rem;
-    margin-top: 0.9rem;
-  }
-
-  .promo-card__formats span {
-    padding: 0.34rem 0.52rem;
-    border: 1px solid color-mix(in oklab, var(--brand) 24%, var(--border));
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--panel) 84%, transparent);
-    color: var(--text);
-    font-family: var(--font-ui);
-    font-size: 0.66rem;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .promo-card__cta {
-    justify-content: space-between;
-    margin-top: 1rem;
-    padding: 0.8rem 0.88rem;
-    font-size: 0.85rem;
-  }
-
   .newsletter-card__button:focus-visible,
-  .promo-card__cta:focus-visible,
   .follow-links a:focus-visible,
   .story-row:focus-visible,
   .category-chip:focus-visible,
@@ -772,14 +651,6 @@ const socialLinks = [
 
   :global(html[data-theme="dark"]) .newsletter-card {
     background: color-mix(in oklab, var(--brand) 14%, var(--panel));
-  }
-
-  :global(html[data-theme="dark"]) .promo-card {
-    background: linear-gradient(
-      145deg,
-      color-mix(in oklab, var(--brand) 18%, var(--panel)),
-      var(--panel) 74%
-    );
   }
 
   @media (max-width: 920px) {
