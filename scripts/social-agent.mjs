@@ -497,6 +497,8 @@ async function main() {
     "infusi-foglie-canapa-regole-ue-2027",
     "studio-nist-39-cannabinoidi-cromatografia-2026",
     "nist-39-cannabinoids-chromatography-study-2026",
+    "cannabinoidi-minori-cbg-cbc-cbn-ricerca-marketing",
+    "minor-cannabinoids-cbg-cbc-cbn-research-marketing",
   ]);
   const posts = parseFeed(xml).filter((post) => !editorialOnlySlugs.has(post.slug));
   console.log(`[social-agent] Feed posts loaded: ${posts.length}`);
