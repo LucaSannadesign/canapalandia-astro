@@ -42,6 +42,8 @@ const EDITORIAL_ONLY_SLUGS = new Set([
   "infusi-foglie-canapa-regole-ue-2027",
   "cannabis-cbd-ansia-ricerca-lancet-psychiatry",
   "cbd-anxiety-stress-evidence-review",
+  "cannabinoidi-minori-cbg-cbc-cbn-ricerca-marketing",
+  "minor-cannabinoids-cbg-cbc-cbn-research-marketing",
 ]);
 
 const TEMPORARY_EXCLUDED_SLUGS = {
