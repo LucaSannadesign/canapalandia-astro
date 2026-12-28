@@ -2,6 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { loadSocialOptOutSlugs } from "./social-exclusions.mjs";
 
 const MAKE_WEBHOOK_URL = process.env.MAKE_WEBHOOK_URL;
 const RSS_URL = process.env.RSS_URL || "https://canapalandia.com/rss.xml";
@@ -500,15 +501,18 @@ async function main() {
     "cannabinoidi-minori-cbg-cbc-cbn-ricerca-marketing",
     "minor-cannabinoids-cbg-cbc-cbn-research-marketing",
   ]);
-  const posts = parseFeed(xml).filter((post) => !editorialOnlySlugs.has(post.slug));
+  const optOutSlugs = loadSocialOptOutSlugs();
+  const isExcluded = (post) => Boolean(post) && (editorialOnlySlugs.has(post.slug) || optOutSlugs.has(post.slug));
+  const posts = parseFeed(xml).filter((post) => !isExcluded(post));
   console.log(`[social-agent] Feed posts loaded: ${posts.length}`);
 
   const state = loadState();
   const now = new Date();
   let context = null;
 
+  const blockedPairs = new Set();
   for (let attempt = 0; attempt < posts.length; attempt += 1) {
-    const { post: selectedPost } = choosePost(posts, state, now);
+    const { post: selectedPost } = choosePost(posts.filter((post) => !blockedPairs.has(post.slug)), state, now);
     if (!selectedPost) {
       console.log("[social-agent] no-op: no article ready for Make handoff");
       return;
@@ -516,6 +520,13 @@ async function main() {
 
     const resolved = await resolveSocialContext(selectedPost, posts);
     const { primaryPost, englishPost } = resolved;
+
+    // La pagina può reintrodurre una traduzione esclusa: se una delle due lingue è esclusa, si salta la coppia.
+    if (isExcluded(primaryPost) || isExcluded(englishPost)) {
+      blockedPairs.add(selectedPost.slug);
+      console.log(`[social-agent] Skipping article excluded from social delivery: ${selectedPost.slug}`);
+      continue;
+    }
 
     if (englishPost && (knownComplete(state, primaryPost) || knownComplete(state, englishPost))) {
       const completedAt =

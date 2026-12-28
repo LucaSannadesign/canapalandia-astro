@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { normalizeMakeWebhookUrl } from "./make-webhook-url.mjs";
+import { loadSocialOptOutSlugs } from "./social-exclusions.mjs";
 
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
@@ -618,8 +619,10 @@ async function main() {
   "tabacco-riscaldato-cannabis-light-rischi-divieti": "2026-11-12T17:30:00Z",
   "heated-tobacco-cannabis-light-risks-regulation": "2026-11-12T17:30:00Z",
 };
+const socialOptOutSlugs = loadSocialOptOutSlugs();
 const publishablePosts = allPosts.filter((post) =>
   isPublishedPost(post) &&
+  !socialOptOutSlugs.has(post.slug) &&
   !EDITORIAL_ONLY_SLUGS.has(post.slug) &&
   !(SOCIAL_NOT_BEFORE[post.slug] && Date.now() < Date.parse(SOCIAL_NOT_BEFORE[post.slug]))
 );
